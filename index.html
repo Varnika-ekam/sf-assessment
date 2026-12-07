@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salesforce Developer Assessment</title><link rel="stylesheet" href="style.css">
+</head><body>
+<section id="start" class="card center">
+  <h1>Salesforce Developer Assessment</h1>
+  <p class="muted">60 minutes · 20 Scenario · 20 MCQ · 5 Live Coding</p>
+  <ul class="rules">
+    <li>The timer starts when you click Start and keeps running if you refresh.</li>
+    <li>Answers autosave in your browser; the test auto-submits at 00:00.</li>
+    <li>You can move freely between questions and sections.</li>
+    <li>Tab switches are recorded. Submit only once.</li>
+  </ul>
+  <div class="form">
+    <input id="name" placeholder="Full name" autocomplete="name">
+    <input id="email" type="email" placeholder="Email" autocomplete="email">
+    <input id="sid" placeholder="Student ID">
+    <button id="startBtn" class="primary">Start Assessment</button>
+    <p id="err" class="err"></p>
+  </div>
+</section>
+
+<main id="test" hidden>
+  <header>
+    <div><strong id="who"></strong><div class="muted" id="prog"></div></div>
+    <div id="timer" class="timer">60:00</div>
+    <button id="submitBtn" class="primary">Submit</button>
+  </header>
+  <nav id="tabs"></nav>
+  <div class="layout">
+    <section class="card" id="qcard">
+      <div class="muted" id="qmeta"></div>
+      <h2 id="qtext"></h2>
+      <div id="qbody"></div>
+      <div class="nav"><button id="prev">← Previous</button><button id="next" class="primary">Next →</button></div>
+    </section>
+    <aside class="card"><h3>Questions</h3><div id="grid"></div>
+      <p class="muted small"><span class="dot done"></span>Answered <span class="dot"></span>Pending</p></aside>
+  </div>
+</main>
+
+<section id="done" class="card center" hidden>
+  <h1 id="doneTitle">Submitted ✔</h1><p id="doneMsg" class="muted"></p>
+  <button id="retry" class="primary" hidden>Retry submission</button>
+</section>
+<script src="questions.js"></script><script src="app.js"></script>
+</body></html>
