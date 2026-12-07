@@ -58,7 +58,7 @@ async function submit(auto){
     const j=await r.json();if(!j.ok)throw new Error(j.error);
     S.done=true;save();clearInterval(tick);finish(auto?"Time is up — your answers were submitted automatically.":"Your answers have been recorded. You may close this page.");
   }catch(e){sending=false;$("test").hidden=true;$("done").hidden=false;$("doneTitle").textContent="Submission failed";
-    $("doneMsg").textContent="Your answers are saved on this device. Check your connection and retry.";$("retry").hidden=false;$("retry").onclick=()=>submit(auto)}
+    $("doneMsg").textContent="Your answers are saved on this device.";$("retry").hidden=false;$("retry").onclick=()=>submit(auto)}
 }
 function finish(m){$("start").hidden=$("test").hidden=true;$("done").hidden=false;$("doneTitle").textContent="Submitted ✔";$("doneMsg").textContent=m;$("retry").hidden=true}
 if(S)begin();
